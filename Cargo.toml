@@ -1,0 +1,24 @@
+[package]
+name = "lightning-guard"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Open-source antivirus engine and command-line scanner (pre-alpha)"
+license = "MIT"
+repository = "https://github.com/LightningBlade/Lightning-Guard"
+
+# No external dependencies on purpose: smaller attack surface, easy to audit.
+
+[lib]
+name = "lightning_guard"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lguard"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

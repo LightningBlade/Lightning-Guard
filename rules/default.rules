@@ -1,0 +1,14 @@
+# Lightning Guard built-in rules.
+# Patterns are written as hex so this file does not flag itself when scanned.
+
+# Harmless marker used by our own tests (see tests/scan_tests.rs).
+rule Lightning-Guard-Test-Marker
+match any
+hex 4c 49 47 48 54 4e 49 4e 47 2d 47 55 41 52 44 2d 54 45 53 54 2d 4d 41 52 4b 45 52 2d 37 66 33 61
+end
+
+# Fragment of the industry-standard EICAR antivirus test file.
+rule EICAR-Test-File-Fragment
+match any
+hex 45 49 43 41 52 2d 53 54 41 4e 44 41 52 44 2d 41 4e 54 49 56 49 52 55 53 2d 54 45 53 54 2d 46 49 4c 45 21
+end
